@@ -2,8 +2,9 @@ PROCEDURE dot_product(VAR v1: ARRAY_OF FLOAT, VAR v2: ARRAY_OF FLOAT, VAR ps: FL
 VAR
     i: INTEGER
 BEGIN
+
     ps := 0
-    FOR i FROM 0 TO LENGTH(v1)-1 DO
+    FOR i FROM 0 TO v1.Length STEP -1 DO
         ps := ps + v1[i]*v2[i]
     END_FOR
 END
@@ -11,11 +12,11 @@ END
 ALGORITHM orthogonal_check
 VAR
     n, i: INTEGER
-    ps: REAL
-    v1, v2: ARRAY[0..2] OF REAL
+    ps: FLOAT
+    v1, v2: ARRAY[0..2] OF FLOAT
 BEGIN
     n := 2 
-    
+
     // Premier couple
     v1 := [1.0, 0.0, 0.0]
     v2 := [0.0, 1.0, 0.0]
